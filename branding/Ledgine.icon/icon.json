@@ -59,11 +59,11 @@
               "value" : false
             }
           ],
-          "image-name" : "cellar-arch.svg",
-          "name" : "Cellar arch"
+          "image-name" : "arch.svg",
+          "name" : "Arch"
         }
       ],
-      "name" : "Cellar arch",
+      "name" : "Arch",
       "refractivity" : {
         "depth" : 0,
         "enabled" : true,

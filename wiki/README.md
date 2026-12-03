@@ -1,6 +1,6 @@
-# Cellarum project wiki
+# Ledgine project wiki
 
-Cellarum connects operational inventory through one API and shared record model.
+Ledgine connects operational inventory through one API and shared record model.
 This repository owns the [platform architecture and delivery plan](../ARCHITECTURE.md),
 organization profile and brand assets. Product implementation and development
 guidance live with each component.
@@ -9,14 +9,14 @@ guidance live with each component.
 
 | Component | Wiki |
 | --- | --- |
-| API | [cellarum-api](https://github.com/cellarum/cellarum-api/tree/main/wiki) |
-| Web app | [cellarum-app-web](https://github.com/cellarum/cellarum-app-web/tree/main/wiki) |
-| MCP server | [cellarum-mcp](https://github.com/cellarum/cellarum-mcp/tree/main/wiki) |
-| Swift client | [cellarum-app-swift](https://github.com/cellarum/cellarum-app-swift/tree/main/wiki) |
-| Windows client | [cellarum-app-csharp](https://github.com/cellarum/cellarum-app-csharp/tree/main/wiki) |
-| AWS Terraform | [terraform-aws-cellarum](https://github.com/cellarum/terraform-aws-cellarum/tree/main/wiki) |
-| Azure Terraform | [terraform-azurerm-cellarum](https://github.com/cellarum/terraform-azurerm-cellarum/tree/main/wiki) |
-| Self-hosted Docker | [selfhosted-docker-cellarum](https://github.com/cellarum/selfhosted-docker-cellarum/tree/main/wiki) |
+| API | [ledgine-api](https://github.com/ledgine/ledgine-api/tree/main/wiki) |
+| Web app | [ledgine-app-web](https://github.com/ledgine/ledgine-app-web/tree/main/wiki) |
+| MCP server | [ledgine-mcp](https://github.com/ledgine/ledgine-mcp/tree/main/wiki) |
+| Swift client | [ledgine-app-swift](https://github.com/ledgine/ledgine-app-swift/tree/main/wiki) |
+| Windows client | [ledgine-app-csharp](https://github.com/ledgine/ledgine-app-csharp/tree/main/wiki) |
+| AWS Terraform | [terraform-aws-ledgine](https://github.com/ledgine/terraform-aws-ledgine/tree/main/wiki) |
+| Azure Terraform | [terraform-azurerm-ledgine](https://github.com/ledgine/terraform-azurerm-ledgine/tree/main/wiki) |
+| Self-hosted Docker | [selfhosted-docker-ledgine](https://github.com/ledgine/selfhosted-docker-ledgine/tree/main/wiki) |
 
 Repository links follow the access rules of the corresponding project. A component's current source and acceptance checks establish implemented behavior; roadmap descriptions remain plans until delivered.
 
