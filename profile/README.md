@@ -1,10 +1,10 @@
 <div align="left">
 
-# Cellarum — everything you have, connected
+# Ledgine — everything you have, connected
 
-Cellarum (SEL-ər-əm) genitive plural “of the cells” in Latin. Individual records form a connected whole, linked, organized, accounted for, and ready when needed.
+Ledgine (ledger + engine, pronounced “legend”) takes its name from the Latin *legenda*, “things to be read”. Individual records form a connected whole, linked, organized, accounted for, and ready when needed.
 
-Cellarum brings your devices, servers, networking, stock, purchases, and contracts into one shared record. Each asset has a place in the bigger picture: where it is, who it belongs to, what it connects to, and where it stands in its lifecycle. Departments maintain their own inventories, while authorized teams can follow relationships across the organization.
+Ledgine brings your devices, servers, networking, stock, purchases, and contracts into one shared record. Each asset has a place in the bigger picture: where it is, who it belongs to, what it connects to, and where it stands in its lifecycle. Departments maintain their own inventories, while authorized teams can follow relationships across the organization.
 
 Floor plans, rack layouts, and dependency views connect physical assets to the applications and services they support. Inventories, stores, and warehouses run on the same engine, accessible through a web app, native apps, an API, and an MCP server.
 
@@ -14,7 +14,7 @@ Floor plans, rack layouts, and dependency views connect physical assets to the a
 
 ## Product scope
 
-Cellarum is being built as a complete infrastructure inventory and asset-management platform. The scope includes the operational workflows of an established asset system alongside detailed networking and server inventory. Features below are the product direction; early development does not mean every subsystem is available yet.
+Ledgine is being built as a complete infrastructure inventory and asset-management platform. The scope includes the operational workflows of an established asset system alongside detailed networking and server inventory. Features below are the product direction; early development does not mean every subsystem is available yet.
 
 - **Devices and asset management**: computers, phones, printers, accessories, components and licence seats, with assignment, checkout and checkin, audits, maintenance, files and labels
 - **Networking**: ONTs, wall jacks, patch panels, switches and Wi-Fi access points, including ceiling-mounted equipment. Named ports and their connections make a path traceable through the physical network
@@ -31,10 +31,10 @@ Assets are received, assigned, moved, loaned, counted, renewed and retired throu
 
 Read the [platform architecture and delivery plan](../ARCHITECTURE.md) for the
 shared foundation, business modules, workspace boundaries, products, clients and
-deployment responsibilities across Cellarum. It distinguishes current foundations
+deployment responsibilities across Ledgine. It distinguishes current foundations
 from planned capabilities and proposed terminology.
 
-Cellarum is an API-first operational platform built around a shared model of assets, stock, locations, people, and relationships. Web, native apps, integrations, and agents use the same contract, permissions, and business rules.
+Ledgine is an API-first operational platform built around a shared model of assets, stock, locations, people, and relationships. Web, native apps, integrations, and agents use the same contract, permissions, and business rules.
 
 The backend is modular: inventory, infrastructure, lending, stock, procurement, contracts, and stores build on the same foundation. These are connected parts of one platform, rather than separate inventories that need reconciling.
 
@@ -44,7 +44,7 @@ flowchart TB
     Adapters["External integration adapters"]
     Identity["OpenID Connect provider"]
 
-    subgraph Cellarum["Cellarum platform"]
+    subgraph Ledgine["Ledgine platform"]
         API["Versioned API contract<br/>Authentication · domain permissions · validation"]
 
         Model["Shared inventory model<br/>Classes · assets · stock · people · locations"]
@@ -83,7 +83,7 @@ flowchart TB
 
 **Permissions live in the API.** Department domains define ownership and access boundaries. Every client and integration passes through those checks; visibility must carry through searches, relationships, maps, and exports.
 
-**Integrations stay outside the core.** External adapters translate telemetry, monitoring, supplier, finance, and ticketing data into the public API. Cellarum owns operational records and workflows; analytical consumers receive read-only datasets.
+**Integrations stay outside the core.** External adapters translate telemetry, monitoring, supplier, finance, and ticketing data into the public API. Ledgine owns operational records and workflows; analytical consumers receive read-only datasets.
 
 **One application architecture across deployment targets.** Docker Compose is the working self-hosted stack. Azure and AWS are planned Terraform-managed targets using the same application containers, with storage and background processing designed to work across all three.
 
@@ -93,14 +93,14 @@ The core API, permissions, inventory, stock, loans, relationships, event replay,
 
 | | Repo | Stack | License | |
 |---|---|---|---|---|
-| Server | `cellarum-api` | Python · FastAPI | AGPL-3.0 | The API core and its OpenAPI contract |
-| Server | `cellarum-app-web` | TypeScript · Next.js | AGPL-3.0 | Web app for staff and the stores |
-| App | `cellarum-app-swift` | Swift · SwiftUI | MIT | Cellarum for Mac |
-| App | `cellarum-app-csharp` | C# · WinUI | MIT | Cellarum for Windows |
-| Tooling | `cellarum-mcp` | Python · FastMCP | AGPL-3.0 | Your inventory for AI agents |
-| Deploy | `terraform-azurerm-cellarum` | HCL | MIT | Azure infrastructure module |
-| Deploy | `terraform-aws-cellarum` | HCL | MIT | AWS infrastructure module |
-| Deploy | `selfhosted-docker-cellarum` | Docker | MIT | Compose stack for one server |
+| Server | `ledgine-api` | Python · FastAPI | AGPL-3.0 | The API core and its OpenAPI contract |
+| Server | `ledgine-app-web` | TypeScript · Next.js | AGPL-3.0 | Web app for staff and the stores |
+| App | `ledgine-app-swift` | Swift · SwiftUI | MIT | Ledgine for Mac |
+| App | `ledgine-app-csharp` | C# · WinUI | MIT | Ledgine for Windows |
+| Tooling | `ledgine-mcp` | Python · FastMCP | AGPL-3.0 | Your inventory for AI agents |
+| Deploy | `terraform-azurerm-ledgine` | HCL | MIT | Azure infrastructure module |
+| Deploy | `terraform-aws-ledgine` | HCL | MIT | AWS infrastructure module |
+| Deploy | `selfhosted-docker-ledgine` | Docker | MIT | Compose stack for one server |
 
 ## Open core
 

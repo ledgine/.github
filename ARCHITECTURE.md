@@ -1,19 +1,19 @@
-# Cellarum platform architecture
+# Ledgine platform architecture
 
-This is the platform-wide architecture and delivery plan for Cellarum. It covers
+This is the platform-wide architecture and delivery plan for Ledgine. It covers
 the shared application foundation, business modules, ownership boundaries,
 products, clients, integrations and deployment targets across the organization.
 Component repositories own their implementation contracts, migrations and tests;
 this document owns how those components fit together.
 
-Cellarum is in development. Statements marked as requirements or proposals describe
+Ledgine is in development. Statements marked as requirements or proposals describe
 the intended design, not a claim that a complete product or deployment exists.
 The initial planning baseline is October 2026. Implementation status must be
 established from component source and acceptance evidence before release.
 
 ## 1. Purpose and scope
 
-Cellarum holds operational records and runs the work attached to them: what an
+Ledgine holds operational records and runs the work attached to them: what an
 organization has, where it is, who is responsible, what depends on it, what it
 costs, what needs to happen and what changed. Inventory, infrastructure, stores,
 procurement, enterprise resource planning and service management grow on one
@@ -66,7 +66,7 @@ flowchart TB
     Integrations["External adapters"]
     Identity["OpenID Connect provider"]
 
-    subgraph Runtime["Cellarum application"]
+    subgraph Runtime["Ledgine application"]
         API["Versioned API<br/>Authentication · access decisions · validation"]
         Modules["Business modules<br/>Things · Infrastructure · Money<br/>People · Work · Change control"]
         Kernel["Shared application foundation<br/>Records · metadata · parties · relationships<br/>events · files · workflow mechanics"]
@@ -101,14 +101,14 @@ write directly to operational storage.
 | Repository | Owns | Coordination boundary |
 | --- | --- | --- |
 | `.github` | This architecture, organization profile, documentation index and brand assets | Cross-repository vocabulary, ownership and architecture decisions |
-| `cellarum-api` | FastAPI application, OpenAPI, domain services, shared kernel, PostgreSQL schema, migrations and worker behavior | Authoritative operations, permissions, transactions and versioned contracts |
-| `cellarum-app-web` | Next.js/React web application and reusable web presentation | Typed API consumption, accessible interactions and product navigation |
-| `cellarum-app-swift` | Native Swift/SwiftUI experience | Native workflows over the same API and authentication contract |
-| `cellarum-app-csharp` | Native C#/WinUI experience | Native workflows over the same API and authentication contract |
-| `cellarum-mcp` | Agent tools over the HTTP API | Scoped principals, bounded reads and explicit action semantics |
-| `selfhosted-docker-cellarum` | Compose installation and upgrade composition | Compatible images, local services, secrets inputs and recovery |
-| `terraform-azurerm-cellarum` | Reusable Azure infrastructure | Declared hosting, storage, networking, identity and observability |
-| `terraform-aws-cellarum` | Reusable AWS infrastructure | Declared hosting, storage, networking, identity and observability |
+| `ledgine-api` | FastAPI application, OpenAPI, domain services, shared kernel, PostgreSQL schema, migrations and worker behavior | Authoritative operations, permissions, transactions and versioned contracts |
+| `ledgine-app-web` | Next.js/React web application and reusable web presentation | Typed API consumption, accessible interactions and product navigation |
+| `ledgine-app-swift` | Native Swift/SwiftUI experience | Native workflows over the same API and authentication contract |
+| `ledgine-app-csharp` | Native C#/WinUI experience | Native workflows over the same API and authentication contract |
+| `ledgine-mcp` | Agent tools over the HTTP API | Scoped principals, bounded reads and explicit action semantics |
+| `selfhosted-docker-ledgine` | Compose installation and upgrade composition | Compatible images, local services, secrets inputs and recovery |
+| `terraform-azurerm-ledgine` | Reusable Azure infrastructure | Declared hosting, storage, networking, identity and observability |
+| `terraform-aws-ledgine` | Reusable AWS infrastructure | Declared hosting, storage, networking, identity and observability |
 
 An operator CLI is a planned API client. Integration adapters remain outside the
 core; their repository and packaging follow the adapter's lifecycle. Product
@@ -236,7 +236,7 @@ compatibility, deprecation, generated-client, replay and recovery plan.
 Transferring a record between workspaces is an audited operation subject to both
 sides' rules, not a label edit.
 
-OIDC supplies authenticated principals; Cellarum owns application authorization.
+OIDC supplies authenticated principals; Ledgine owns application authorization.
 Directory lifecycle and provisioning remain with the deployment's designated
 identity authority. Agent and integration credentials are scoped, attributable
 and revocable. A shared MCP process must not be presented as individual-user
@@ -287,9 +287,9 @@ repository's deployment path. Where a system owns its API, use an explicit adapt
 contract. A read-only source stays read-only. Integrations do not invent another
 identity authority or bypass the target's control plane.
 
-Operational reports that drive action belong in Cellarum. Analytical consumers
+Operational reports that drive action belong in Ledgine. Analytical consumers
 receive authorized, versioned snapshots/events with explicit grain, completeness
-and delivery semantics. They do not become an operational write path, and Cellarum
+and delivery semantics. They do not become an operational write path, and Ledgine
 must remain operable and recoverable without an analytical consumer.
 
 ## 9. Hosting, release and recovery
@@ -330,7 +330,7 @@ separately. Older documentation and repository presence are not completion proof
 
 ### Framework delivery evidence
 
-The [platform audit](https://github.com/cellarum/.github/issues/20) coordinates
+The [platform audit](https://github.com/ledgine/.github/issues/20) coordinates
 component work. The first shared record slice uses Department and Supplier as
 two real consumers; it does not replace their business operations with a generic
 mutation service. The following evidence describes source delivery, not deployment
@@ -338,11 +338,11 @@ enablement or complete product acceptance.
 
 | Slice | Owning evidence | Accepted scope and remaining boundary |
 | --- | --- | --- |
-| Shared ordinary-record presentation | [Web fields/actions](https://github.com/cellarum/cellarum-app-web/pull/314), [reference controls](https://github.com/cellarum/cellarum-app-web/pull/316) | Reusable serializable fields, native typed writes and paged reference recovery; these client foundations alone do not establish server-owned metadata |
-| Scoped record definitions | [API contract](https://github.com/cellarum/cellarum-api/pull/281), [client acceptance](https://github.com/cellarum/cellarum-app-web/issues/318), [contract issue](https://github.com/cellarum/cellarum-api/issues/276) | Version 1 describes bounded Department/Supplier fields and their existing update action; actor/Site-scoped, uncached and descriptive, with native authorization and If-Match retained. Client adoption is tracked separately from the merged server contract |
-| Shared location references | [API filter](https://github.com/cellarum/cellarum-api/pull/278), [web adoption](https://github.com/cellarum/cellarum-app-web/issues/318) | Native shared-only filtering precedes matching, counts and paging; client-side filtering of a mixed page is not an equivalent fallback |
-| Private files and document execution | [Classified files](https://github.com/cellarum/cellarum-api/issues/67), [asset attachments](https://github.com/cellarum/cellarum-api/issues/117), [durable execution proposal](https://github.com/cellarum/cellarum-api/issues/277) | Existing document and delivery implementations remain owned by their components. General attachments and crash-safe application jobs require their own access, retention and recovery acceptance |
-| Native client acceptance | [Swift workflows](https://github.com/cellarum/cellarum-app-swift/issues/3), [C# workflows](https://github.com/cellarum/cellarum-app-csharp/issues/3) | Sign-in, generated-contract compatibility and actual native workflows remain explicit acceptance work; shared metadata does not establish native parity |
+| Shared ordinary-record presentation | [Web fields/actions](https://github.com/ledgine/ledgine-app-web/pull/314), [reference controls](https://github.com/ledgine/ledgine-app-web/pull/316) | Reusable serializable fields, native typed writes and paged reference recovery; these client foundations alone do not establish server-owned metadata |
+| Scoped record definitions | [API contract](https://github.com/ledgine/ledgine-api/pull/281), [client acceptance](https://github.com/ledgine/ledgine-app-web/issues/318), [contract issue](https://github.com/ledgine/ledgine-api/issues/276) | Version 1 describes bounded Department/Supplier fields and their existing update action; actor/Site-scoped, uncached and descriptive, with native authorization and If-Match retained. Client adoption is tracked separately from the merged server contract |
+| Shared location references | [API filter](https://github.com/ledgine/ledgine-api/pull/278), [web adoption](https://github.com/ledgine/ledgine-app-web/issues/318) | Native shared-only filtering precedes matching, counts and paging; client-side filtering of a mixed page is not an equivalent fallback |
+| Private files and document execution | [Classified files](https://github.com/ledgine/ledgine-api/issues/67), [asset attachments](https://github.com/ledgine/ledgine-api/issues/117), [durable execution proposal](https://github.com/ledgine/ledgine-api/issues/277) | Existing document and delivery implementations remain owned by their components. General attachments and crash-safe application jobs require their own access, retention and recovery acceptance |
+| Native client acceptance | [Swift workflows](https://github.com/ledgine/ledgine-app-swift/issues/3), [C# workflows](https://github.com/ledgine/ledgine-app-csharp/issues/3) | Sign-in, generated-contract compatibility and actual native workflows remain explicit acceptance work; shared metadata does not establish native parity |
 
 The metadata package remains partial until two record families cover forms,
 lists and actions with consistent server-owned semantics and tested fallbacks.
