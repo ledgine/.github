@@ -106,12 +106,13 @@ write directly to operational storage.
 | `ledgine-app-swift` | Native Swift/SwiftUI experience | Native workflows over the same API and authentication contract |
 | `ledgine-app-csharp` | Native C#/WinUI experience | Native workflows over the same API and authentication contract |
 | `ledgine-mcp` | Agent tools over the HTTP API | Scoped principals, bounded reads and explicit action semantics |
+| `ledgine-cli` | Operator commands over the HTTP API | Scoped API credentials, operator workflows and structured output |
 | `selfhosted-docker-ledgine` | Compose installation and upgrade composition | Compatible images, local services, secrets inputs and recovery |
 | `terraform-azurerm-ledgine` | Reusable Azure infrastructure | Declared hosting, storage, networking, identity and observability |
 | `terraform-aws-ledgine` | Reusable AWS infrastructure | Declared hosting, storage, networking, identity and observability |
 
-An operator CLI is a planned API client. Integration adapters remain outside the
-core; their repository and packaging follow the adapter's lifecycle. Product
+Integration adapters remain outside the core. Their repository and packaging
+follow the adapter’s lifecycle. Product
 names do not automatically create new repositories or deployments.
 
 ## 4. Shared application foundation
