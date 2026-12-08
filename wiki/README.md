@@ -12,6 +12,7 @@ guidance live with each component.
 | API | [ledgine-api](https://github.com/ledgine/ledgine-api/tree/main/wiki) |
 | Web app | [ledgine-app-web](https://github.com/ledgine/ledgine-app-web/tree/main/wiki) |
 | MCP server | [ledgine-mcp](https://github.com/ledgine/ledgine-mcp/tree/main/wiki) |
+| CLI | [ledgine-cli](https://github.com/ledgine/ledgine-cli#readme) |
 | Swift client | [ledgine-app-swift](https://github.com/ledgine/ledgine-app-swift/tree/main/wiki) |
 | Windows client | [ledgine-app-csharp](https://github.com/ledgine/ledgine-app-csharp/tree/main/wiki) |
 | AWS Terraform | [terraform-aws-ledgine](https://github.com/ledgine/terraform-aws-ledgine/tree/main/wiki) |

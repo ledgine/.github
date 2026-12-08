@@ -8,7 +8,7 @@ Ledgine brings your devices, servers, networking, stock, purchases, and contract
 
 Floor plans, rack layouts, and dependency views connect physical assets to the applications and services they support. Inventories, stores, and warehouses run on the same engine, accessible through a web app, native apps, an API, and an MCP server.
 
-**In early development.** The repositories are private until the first release.
+**In early development.** The application and client repositories require access. The Docker Compose stack, Terraform modules, and organization documentation are public.
 
 </div>
 
@@ -40,7 +40,7 @@ The backend is modular: inventory, infrastructure, lending, stock, procurement, 
 
 ```mermaid
 flowchart TB
-    Clients["Web · native apps · agents"]
+    Clients["Web · native apps · CLI · agents"]
     Adapters["External integration adapters"]
     Identity["OpenID Connect provider"]
 
@@ -98,13 +98,14 @@ The core API, permissions, inventory, stock, loans, relationships, event replay,
 | App | `ledgine-app-swift` | Swift · SwiftUI | MIT | Ledgine for Mac |
 | App | `ledgine-app-csharp` | C# · WinUI | MIT | Ledgine for Windows |
 | Tooling | `ledgine-mcp` | Python · FastMCP | AGPL-3.0 | Your inventory for AI agents |
-| Deploy | `terraform-azurerm-ledgine` | HCL | MIT | Azure infrastructure module |
-| Deploy | `terraform-aws-ledgine` | HCL | MIT | AWS infrastructure module |
-| Deploy | `selfhosted-docker-ledgine` | Docker | MIT | Compose stack for one server |
+| Tooling | `ledgine-cli` | Python | AGPL-3.0 | Operator commands over the Ledgine API |
+| Deploy | [terraform-azurerm-ledgine](https://github.com/ledgine/terraform-azurerm-ledgine) | HCL | MIT | Azure infrastructure module |
+| Deploy | [terraform-aws-ledgine](https://github.com/ledgine/terraform-aws-ledgine) | HCL | MIT | AWS infrastructure module |
+| Deploy | [selfhosted-docker-ledgine](https://github.com/ledgine/selfhosted-docker-ledgine) | Docker | MIT | Compose stack for one server |
 
 ## Open core
 
-The **server** (API and web app) and the **MCP server** are **AGPL-3.0**; the **native apps**, **Terraform modules** and **deployment tooling** are **MIT**. A separate commercial license is available for organizations whose policies do not permit AGPL.
+The **server** (API and web app), **MCP server**, and **CLI** use **AGPL-3.0**. The **native apps**, **Terraform modules**, and **Docker Compose stack** use **MIT**. A separate commercial license is available for organizations whose policies do not permit AGPL.
 
 ## Project documentation
 
