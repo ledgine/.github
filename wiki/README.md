@@ -1,6 +1,6 @@
 # Ledgine project wiki
 
-Ledgine connects operational inventory through one API and shared record model.
+Ledgine connects operational inventory through one programming interface and shared record model.
 This repository owns the [platform architecture and delivery plan](../ARCHITECTURE.md),
 organization profile and brand assets. Product implementation and development
 guidance live with each component.
@@ -9,13 +9,13 @@ guidance live with each component.
 
 | Component | Wiki |
 | --- | --- |
-| API | [ledgine-api](https://github.com/ledgine/ledgine-api/tree/main/wiki) |
+| Programming interface | [ledgine-api](https://github.com/ledgine/ledgine-api/tree/main/wiki) |
 | Web app | [ledgine-app-web](https://github.com/ledgine/ledgine-app-web/tree/main/wiki) |
-| MCP server | [ledgine-mcp](https://github.com/ledgine/ledgine-mcp/tree/main/wiki) |
-| CLI | [ledgine-cli](https://github.com/ledgine/ledgine-cli#readme) |
+| Assistant connector | [ledgine-mcp](https://github.com/ledgine/ledgine-mcp/tree/main/wiki) |
+| Command-line tool | [ledgine-cli](https://github.com/ledgine/ledgine-cli#readme) |
 | Swift client | [ledgine-app-swift](https://github.com/ledgine/ledgine-app-swift/tree/main/wiki) |
 | Windows client | [ledgine-app-csharp](https://github.com/ledgine/ledgine-app-csharp/tree/main/wiki) |
-| AWS Terraform | [terraform-aws-ledgine](https://github.com/ledgine/terraform-aws-ledgine/tree/main/wiki) |
+| Amazon Web Services Terraform | [terraform-aws-ledgine](https://github.com/ledgine/terraform-aws-ledgine/tree/main/wiki) |
 | Azure Terraform | [terraform-azurerm-ledgine](https://github.com/ledgine/terraform-azurerm-ledgine/tree/main/wiki) |
 | Self-hosted Docker | [selfhosted-docker-ledgine](https://github.com/ledgine/selfhosted-docker-ledgine/tree/main/wiki) |
 
@@ -23,7 +23,7 @@ Repository links follow the access rules of the corresponding project. A compone
 
 ## Product architecture
 
-The API owns records, Domain authorization and transactional event history. Web, native and MCP clients use that contract. Infrastructure repositories provide deployment components and the Docker stack composes application services for self-hosting.
+The programming interface owns records, Domain authorization and transactional event history. Web, native and assistant-connector clients use that contract. Infrastructure repositories provide deployment components and the Docker stack composes application services for self-hosting.
 
 The [organization profile](../profile/README.md) introduces the product. [Brand assets](../branding) contain the shared marks. Keep brand files here and link them from component documentation instead of creating competing copies.
 
@@ -32,7 +32,7 @@ The [organization profile](../profile/README.md) introduces the product. [Brand 
 Use the [architecture vocabulary](../ARCHITECTURE.md#2-four-concepts): modules own
 business capabilities; products assemble experiences; collections organize
 navigation. Workspace is proposed vocabulary for the existing Domain permission
-boundary, not an approved API/database rename. Distinguish those concepts from
+boundary, not an approved rename of the programming interface or the database. Distinguish those concepts from
 persisted classes. Describe implemented behavior in the present tense; link issues
 and roadmap pages for planned work.
 

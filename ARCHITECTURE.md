@@ -26,10 +26,10 @@ not separate product inventories that need reconciling.
 
 The architecture must support:
 
-- Web, native, agent and operator experiences using one versioned API.
+- Web, native, agent and operator experiences using one versioned programming interface.
 - Departments operating independently within explicit access boundaries.
 - Shared application capabilities that make each business module cheaper to add.
-- Configuration and deployment on self-hosted Docker, Azure and AWS.
+- Configuration and deployment on self-hosted Docker, Azure and Amazon Web Services.
 - Optional integrations with explicit authority, provenance and recovery behavior.
 - Incremental replacement of existing operations after reconciliation and acceptance.
 
@@ -40,17 +40,17 @@ The architecture must support:
 | Framework/kernel | Reusable application machinery, contracts and client components | Field definitions, access decisions, events, files, approval mechanics, jobs |
 | Module | A business capability with owned records, invariants and transitions | Things, Infrastructure, Money, People, Work, Change control |
 | Workspace | Proposed product vocabulary for the existing departmental Domain ownership/access boundary | Two departments using procurement with separately authorized records |
-| Product | A coherent experience assembled from module capabilities | Inventory, Stores, ERP, service management, Status |
+| Product | A coherent experience assembled from module capabilities | Inventory, Stores, enterprise resource planning, service management, Status |
 
 These are independent dimensions. A person may use several products across their
 authorized workspaces. A module may serve several products. A product may combine
 several modules. None of those combinations creates another copy of the records.
 
-Workspace terminology remains proposed. Existing Domain identifiers, API fields,
+Workspace terminology remains proposed. Existing Domain identifiers, programming interface fields,
 routes and access semantics remain unchanged until a separate change is approved.
 A workspace is not evidence of independent organization/tenant isolation.
 
-In architecture, module means a business capability. UI navigation groups such as
+In architecture, module means a business capability. Interface navigation groups such as
 Devices or Systems are collections or areas; persisted classes determine record
 types. Existing navigation labels and the backend module contract need an explicit
 mapping rather than an assumption that they are the same concept.
@@ -67,7 +67,7 @@ flowchart TB
     Identity["OpenID Connect provider"]
 
     subgraph Runtime["Ledgine application"]
-        API["Versioned API<br/>Authentication · access decisions · validation"]
+        API["Versioned programming interface<br/>Authentication · access decisions · validation"]
         Modules["Business modules<br/>Things · Infrastructure · Money<br/>People · Work · Change control"]
         Kernel["Shared application foundation<br/>Records · metadata · parties · relationships<br/>events · files · workflow mechanics"]
         Workers["Background execution<br/>Jobs · schedules · delivery · notifications"]
@@ -91,7 +91,7 @@ flowchart TB
 ```
 
 The core is a modular application, with separately runnable workers as needed.
-Shared capabilities do not require a new service or framework repository. The API
+Shared capabilities do not require a new service or framework repository. The programming interface
 owns server contracts and business enforcement; each client owns its presentation
 components and platform conventions. Clients do not import backend models or
 write directly to operational storage.
@@ -102,14 +102,14 @@ write directly to operational storage.
 | --- | --- | --- |
 | `.github` | This architecture, organization profile, documentation index and brand assets | Cross-repository vocabulary, ownership and architecture decisions |
 | `ledgine-api` | FastAPI application, OpenAPI, domain services, shared kernel, PostgreSQL schema, migrations and worker behavior | Authoritative operations, permissions, transactions and versioned contracts |
-| `ledgine-app-web` | Next.js/React web application and reusable web presentation | Typed API consumption, accessible interactions and product navigation |
-| `ledgine-app-swift` | Native Swift/SwiftUI experience | Native workflows over the same API and authentication contract |
-| `ledgine-app-csharp` | Native C#/WinUI experience | Native workflows over the same API and authentication contract |
-| `ledgine-mcp` | Agent tools over the HTTP API | Scoped principals, bounded reads and explicit action semantics |
-| `ledgine-cli` | Operator commands over the HTTP API | Scoped API credentials, operator workflows and structured output |
+| `ledgine-app-web` | Next.js and React web application and reusable web presentation | Typed programming interface consumption, accessible interactions and product navigation |
+| `ledgine-app-swift` | Native Swift and SwiftUI experience | Native workflows over the same programming interface and authentication contract |
+| `ledgine-app-csharp` | Native C# and WinUI experience | Native workflows over the same programming interface and authentication contract |
+| `ledgine-mcp` | Agent tools over the web programming interface | Scoped principals, bounded reads and explicit action semantics |
+| `ledgine-cli` | Operator commands over the web programming interface | Scoped programming-interface credentials, operator workflows and structured output |
 | `selfhosted-docker-ledgine` | Compose installation and upgrade composition | Compatible images, local services, secrets inputs and recovery |
 | `terraform-azurerm-ledgine` | Reusable Azure infrastructure | Declared hosting, storage, networking, identity and observability |
-| `terraform-aws-ledgine` | Reusable AWS infrastructure | Declared hosting, storage, networking, identity and observability |
+| `terraform-aws-ledgine` | Reusable Amazon Web Services infrastructure | Declared hosting, storage, networking, identity and observability |
 
 Integration adapters remain outside the core. Their repository and packaging
 follow the adapter’s lifecycle. Product
@@ -120,28 +120,28 @@ names do not automatically create new repositories or deployments.
 The framework includes kernel services and reusable client machinery. Build it
 through complete workflows, extracting common behavior when a second consumer
 proves that the abstraction is useful. Existing field, access, event, document,
-notification and UI foundations should be audited and extended before replacement.
+notification and interface foundations should be audited and extended before replacement.
 
 | Capability | Shared responsibility | Business-specific responsibility |
 | --- | --- | --- |
-| Records and metadata | Stable IDs, typed field profiles, validation, relationships and API conventions | Which records and invariants a capability needs |
+| Records and metadata | Stable identifiers, typed field profiles, validation, relationships and programming interface conventions | Which records and invariants a capability needs |
 | Forms, lists and views | Field rendering, columns, filters, saved views, actions and bulk-operation presentation | Specialized screens, required evidence and meaningful business actions |
 | Access | Authentication, scoped grants, target/action decisions and explanations | Business authorization and separation-of-duty rules |
 | History | Atomic state/events, exact replay, provenance and authorized historical reads | Event meaning and valid transitions |
 | Tasks and approvals | Assignment, decisions, delegation, deadlines and evidence mechanics | Who may approve, under which conditions, with what effect |
 | Files and documents | Authorized references, storage, revisions, templates, rendering, numbering and retention mechanics | Required content, issuance, numbering policy and legal/fiscal meaning |
 | Jobs and notifications | Durable scheduling, leases, retries, deduplication, dispatch and failure visibility | When to act, who to notify and what action is authorized |
-| Integration support | Stable source IDs, observations, proposals, delivery and reconciliation contracts | Which system owns each fact and may change it |
+| Integration support | Stable source identifiers, observations, proposals, delivery and reconciliation contracts | Which system owns each fact and may change it |
 | Operations | Compatibility, health, telemetry, upgrades, backup/restore and deployment interfaces | Product-specific acceptance and operating budgets |
 
-### Metadata and reusable UI
+### Metadata and reusable interface
 
 Use descriptive, versioned metadata for configurable fields, groups, list columns,
 filter operators, references and supported actions. Keep relational structures and
 database constraints for references, quantities, capacity, money and workflow
 integrity. Configurable fields do not require dynamic schema changes.
 
-Metadata is scoped before disclosure. It does not carry executable scripts, SQL
+Metadata is scoped before disclosure. It does not carry executable scripts, database queries
 or client-side permission rules. A saved view stores a bounded query definition;
 running it rechecks current authorization. Exports follow the same selection and
 visibility policy. Unknown capabilities and schema versions need explicit client
@@ -230,17 +230,17 @@ through discovery. Sign-in identity, module availability, product inclusion and
 record permission are separate decisions. Neither navigation nor a product host
 name grants authority.
 
-Before any terminology change, inventory labels, API consumers, keys/grants,
-events, exports, configuration and documentation. A UI rename may retain Domain
-routes, fields and IDs. A later API/database rename needs a separate reviewed
+Before any terminology change, inventory labels, programming interface consumers, keys/grants,
+events, exports, configuration and documentation. An interface rename may retain Domain
+routes, fields and identifiers. A later rename of the programming interface or the database needs a separate reviewed
 compatibility, deprecation, generated-client, replay and recovery plan.
 Transferring a record between workspaces is an audited operation subject to both
 sides' rules, not a label edit.
 
-OIDC supplies authenticated principals; Ledgine owns application authorization.
+OpenID Connect supplies authenticated principals; Ledgine owns application authorization.
 Directory lifecycle and provisioning remain with the deployment's designated
 identity authority. Agent and integration credentials are scoped, attributable
-and revocable. A shared MCP process must not be presented as individual-user
+and revocable. A shared assistant-connector process must not be presented as individual-user
 authorization unless that identity propagation is actually implemented.
 
 ## 7. Products and client experiences
@@ -249,7 +249,7 @@ authorization unless that identity propagation is actually implemented.
 | --- | --- | --- |
 | Inventory | Things, Infrastructure, People and Work | Locate, assign, move, audit and trace a holding with one history |
 | Stores | Things, Money, People and Work | Request, approve, reserve, purchase, fulfill and return without duplicate stock |
-| ERP | Money, People and Work, with Things for inventory/assets/receiving | Trace authorization through receipt and reconciliation; introduce accounting through its own acceptance gate |
+| Enterprise resource planning | Money, People and Work, with Things for inventory/assets/receiving | Trace authorization through receipt and reconciliation; introduce accounting through its own acceptance gate |
 | Service management | Work, People, Things, Infrastructure and Change control | Resolve a request tied to affected assets/services and record the authorized outcome |
 | Status | An explicitly published subset of Infrastructure and Work | Show approved service status without disclosing protected operational topology |
 
@@ -277,14 +277,14 @@ freshness and authority. Distinguish stewarded decisions, declared intent and
 observed state. An observation must not silently overwrite a stewarded fact.
 Unknown remains unknown; conflicts become explicit reconciliation work.
 
-Adapters use the public API with scoped credentials. Vendor logic and credentials
+Adapters use the public programming interface with scoped credentials. Vendor logic and credentials
 stay outside the kernel. Each adapter defines field authority, resumable reads,
 reconciliation, retry-safe writes, a dry run and a disable control. External writes
 record intent, approval, receipts, verification and compensation where supported.
 Sending a request is not verification.
 
 Where desired configuration lives in Git, propose a reviewed change through that
-repository's deployment path. Where a system owns its API, use an explicit adapter
+repository's deployment path. Where a system owns its programming interface, use an explicit adapter
 contract. A read-only source stays read-only. Integrations do not invent another
 identity authority or bypass the target's control plane.
 
@@ -295,18 +295,18 @@ must remain operable and recoverable without an analytical consumer.
 
 ## 9. Hosting, release and recovery
 
-Docker, Azure and AWS use the same application contracts and compatible container
+Docker, Azure and Amazon Web Services use the same application contracts and compatible container
 artifacts. Provider-specific deployment components may differ; business behavior
 and authorization must not fork by host. File, job and secret interfaces need
 tested implementations for each supported target.
 
 Deployable resources, identity configuration, permissions, networking, storage,
-schedules and monitoring belong in Terraform or the established reviewed IaC path.
+schedules and monitoring belong in Terraform or the established reviewed infrastructure-as-code path.
 Provider choices and institution-specific inputs remain with deployment owners.
 Secrets are references or deployment inputs, never operational records or committed
 examples. Manual recovery changes must be reconciled into code.
 
-Each release defines API/client compatibility, migration order, old/new worker
+Each release defines programming interface and client compatibility, migration order, old/new worker
 compatibility, versioned images, rollback limitations and backup/restore evidence.
 Coordinate migrations before multiple replicas depend on the changed schema.
 Health, delivery lag, job failures, bounded queries and storage recovery are part
@@ -317,11 +317,11 @@ a scaffold or a successful build.
 
 | Area | Planning baseline | Evidence still required for a complete release |
 | --- | --- | --- |
-| API/kernel | Shared records, access, events/replay and several operational workflows exist; services have mixed maturity | Per-capability contract, permission, concurrency, recovery and rollout acceptance |
-| Web | Operational views and reusable editing/field/filter foundations exist | Workflow completeness, authentication, accessibility, responsive behavior and API compatibility |
-| Native clients | API-client foundations/scaffolds; complete technician experiences remain planned | Real sign-in, generated-contract compatibility and accepted native workflows |
-| MCP | Read-only tools over the API exist | Per-principal access, bounded output, client lifecycle and separate acceptance for any mutations |
-| Commercial and service modules | Partial implementations alongside planned capabilities | End-to-end reconciliation and explicit ownership; no assumption of a complete ERP/service desk |
+| Programming interface and kernel | Shared records, access, events/replay and several operational workflows exist; services have mixed maturity | Per-capability contract, permission, concurrency, recovery and rollout acceptance |
+| Web | Operational views and reusable editing/field/filter foundations exist | Workflow completeness, authentication, accessibility, responsive behavior and programming interface compatibility |
+| Native clients | Foundations and scaffolds for clients of the programming interface; complete technician experiences remain planned | Real sign-in, generated-contract compatibility and accepted native workflows |
+| Assistant connector | Read-only tools over the programming interface exist | Per-principal access, bounded output, client lifecycle and separate acceptance for any mutations |
+| Commercial and service modules | Partial implementations alongside planned capabilities | End-to-end reconciliation and explicit ownership; no assumption of a complete enterprise resource planning or service desk system |
 | Files and background work | Specific document/email/delivery foundations exist | General private attachments, durable execution and recovery across targets |
 | Hosting | Compose is the working self-hosted composition; cloud components are evolving | Reproducible deployment, identity, upgrade and restore evidence per target |
 
@@ -340,8 +340,8 @@ enablement or complete product acceptance.
 | Slice | Owning evidence | Accepted scope and remaining boundary |
 | --- | --- | --- |
 | Shared ordinary-record presentation | [Web fields/actions](https://github.com/ledgine/ledgine-app-web/pull/314), [reference controls](https://github.com/ledgine/ledgine-app-web/pull/316) | Reusable serializable fields, native typed writes and paged reference recovery; these client foundations alone do not establish server-owned metadata |
-| Scoped record definitions | [API contract](https://github.com/ledgine/ledgine-api/pull/281), [client acceptance](https://github.com/ledgine/ledgine-app-web/issues/318), [contract issue](https://github.com/ledgine/ledgine-api/issues/276) | Version 1 describes bounded Department/Supplier fields and their existing update action; actor/Site-scoped, uncached and descriptive, with native authorization and If-Match retained. Client adoption is tracked separately from the merged server contract |
-| Shared location references | [API filter](https://github.com/ledgine/ledgine-api/pull/278), [web adoption](https://github.com/ledgine/ledgine-app-web/issues/318) | Native shared-only filtering precedes matching, counts and paging; client-side filtering of a mixed page is not an equivalent fallback |
+| Scoped record definitions | [programming interface contract](https://github.com/ledgine/ledgine-api/pull/281), [client acceptance](https://github.com/ledgine/ledgine-app-web/issues/318), [contract issue](https://github.com/ledgine/ledgine-api/issues/276) | The first version describes bounded Department/Supplier fields and their existing update action; actor/Site-scoped, uncached and descriptive, with native authorization and version preconditions retained. Client adoption is tracked separately from the merged server contract |
+| Shared location references | [programming interface filter](https://github.com/ledgine/ledgine-api/pull/278), [web adoption](https://github.com/ledgine/ledgine-app-web/issues/318) | Native shared-only filtering precedes matching, counts and paging; client-side filtering of a mixed page is not an equivalent fallback |
 | Private files and document execution | [Classified files](https://github.com/ledgine/ledgine-api/issues/67), [asset attachments](https://github.com/ledgine/ledgine-api/issues/117), [durable execution proposal](https://github.com/ledgine/ledgine-api/issues/277) | Existing document and delivery implementations remain owned by their components. General attachments and crash-safe application jobs require their own access, retention and recovery acceptance |
 | Native client acceptance | [Swift workflows](https://github.com/ledgine/ledgine-app-swift/issues/3), [C# workflows](https://github.com/ledgine/ledgine-app-csharp/issues/3) | Sign-in, generated-contract compatibility and actual native workflows remain explicit acceptance work; shared metadata does not establish native parity |
 
@@ -368,17 +368,17 @@ platform development without restarting completed work or reserving migrations.
 
 | Order | Work package | Exit criterion |
 | --- | --- | --- |
-| 1 | Cross-repository capability and ownership audit | Evidence matrix across API, web, native, MCP and hosting; each gap has an owner, dependencies and an implementation issue |
+| 1 | Cross-repository capability and ownership audit | Evidence matrix across the programming interface, web, native, the assistant connector and hosting; each gap has an owner, dependencies and an implementation issue |
 | 2 | Metadata and shared action contracts | Two record families use consistent forms/lists/actions with server-owned rules, scoped metadata and defined client fallbacks |
 | 3 | Files, documents, jobs and notifications | Private access, crash/retry recovery, idempotency, delivery visibility and database/file restore are proven |
 | 4 | Shared task/approval mechanics | Two real workflows reuse mechanics while retaining their distinct business authorization and transitions |
 | 5 | Cross-module purchase/fulfillment slice | Request → approve → order → partial receipt → assets/stock → fulfill/return reconciles quantities, amounts, ownership and history |
-| 6 | Workspace and product composition | A second workspace operates through configuration; products share record IDs and preserve restricted visibility; terminology changes have their own approval |
-| 7 | ERP and service-management expansion | Each capability has an explicit business boundary, accepted workflows and reconciled authority; accounting has its own posting/closing/recovery gate |
+| 6 | Workspace and product composition | A second workspace operates through configuration; products share record identifiers and preserve restricted visibility; terminology changes have their own approval |
+| 7 | Enterprise resource planning and service-management expansion | Each capability has an explicit business boundary, accepted workflows and reconciled authority; accounting has its own posting/closing/recovery gate |
 
 Packages can overlap when dependencies permit. Prove reuse with a second flow
 such as lending or maintenance, not two copies of one purchase screen. Start with
-API/web acceptance, then track native and agent delivery against their actual
+Programming interface and web acceptance, then track native and agent delivery against their actual
 capabilities rather than promising simultaneous completion.
 
 Every implementation issue identifies repository ownership, contract/client

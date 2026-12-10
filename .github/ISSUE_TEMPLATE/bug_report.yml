@@ -24,10 +24,10 @@ body:
     attributes:
       label: Where it happens
       options:
-        - API
+        - Programming interface
         - Web app
-        - MCP server
-        - CLI
+        - Assistant connector
+        - Command-line tool
         - Mac app
         - Windows app
         - Self-hosted Docker

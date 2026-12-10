@@ -23,11 +23,11 @@ body:
       options:
         - Inventory
         - Assets
-        - CMDB
+        - Configuration management database
         - Procurement
         - Tickets and service
-        - ERP
-        - Platform, API or clients
+        - Enterprise resource planning
+        - Platform, programming interface or clients
         - Deployment
         - Not sure
     validations:
