@@ -14,4 +14,4 @@ List the checks you ran and any manual testing. Use fictional data only.
 - [ ] Tests cover the behavior that changed
 - [ ] Documentation is updated for anything a user can see
 - [ ] No credentials, real inventory data or personal data are included
-- [ ] An API contract change landed in `ledgine-api` first, if this change depends on one
+- [ ] A programming interface contract change landed in `ledgine-api` first, if this change depends on one

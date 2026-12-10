@@ -2,12 +2,12 @@
 
 Thank you for helping. Ledgine is in early development, so the most useful contributions right now are clear bug reports, fixes with tests, documentation corrections and focused improvements to an existing module.
 
-This guide applies to every repository in the organization unless a repository has its own CONTRIBUTING file. Each repository's README says how to build and test it.
+This guide applies to every repository in the organization unless a repository has its own contributing guide. Each repository's readme file says how to build and test it.
 
 ## Before you start
 
 1. Search existing issues and pull requests first.
-2. For anything larger than a small fix, open an issue to describe the problem and agree on the approach before writing code. The API contract and the data model are shared by every client, so a change in one place usually affects several repositories.
+2. For anything larger than a small fix, open an issue to describe the problem and agree on the approach before writing code. The programming interface contract and the data model are shared by every client, so a change in one place usually affects several repositories.
 3. Report a security problem privately through the repository's Security tab ("Report a vulnerability"), never in a public issue.
 
 ## Where changes belong
@@ -16,19 +16,19 @@ This guide applies to every repository in the organization unless a repository h
 | --- | --- |
 | Data model, permissions, business rules, the OpenAPI contract | `ledgine-api` |
 | Web interface | `ledgine-app-web` |
-| Read-only tools for AI agents | `ledgine-mcp` |
+| Read-only tools for automated assistants | `ledgine-mcp` |
 | Command-line client | `ledgine-cli` |
 | Mac and Windows apps | `ledgine-app-swift`, `ledgine-app-csharp` |
 | Deployment | `selfhosted-docker-ledgine`, `terraform-azurerm-ledgine`, `terraform-aws-ledgine` |
 | Organization profile, architecture and contributor files | `.github` |
 
-Business rules live in the API. A client never gets private server logic, so a rule change goes to `ledgine-api` first, and clients follow once the contract is updated.
+Business rules live in the programming interface. A client never gets private server logic, so a rule change goes to `ledgine-api` first, and clients follow once the contract is updated.
 
 ## Making a change
 
 1. Fork the repository, or create a branch if you have write access. Branch from the latest `main` and name the branch `<type>/<short-description>`, where type is `feature`, `fix`, `docs` or `chore`.
 2. Keep each pull request to one change. Unrelated cleanups go in their own pull request.
-3. Run the repository's checks locally before you push. They are the same checks CI runs and are listed in the README.
+3. Run the repository's checks locally before you push. They are the same checks continuous integration runs, and they are listed in the readme file.
 4. Add or update tests for behavior you change. Add or update documentation for anything a user can see.
 5. Write commit messages and pull request descriptions in plain prose that says what changed and why. Use an imperative subject line, such as "Reject contradictory pages before exposing a cursor".
 6. Open the pull request against `main` and fill in the template. Link the issue it closes.

@@ -6,7 +6,7 @@ Inventory, procurement, assets management, configuration management database, an
 
 **One ledger for what you hold. One engine for what you run.**
 
-Ledgine, ledger + engine, is pronounced "legend". It is an operations platform for inventory, procurement, asset management, configuration management, service tickets and enterprise resource planning. Every record lives in one shared model, and every change is written to a ledger that is versioned, attributable and reversible. An engine on top of that ledger orchestrates the systems you already run, so a purchase can become stock, an asset, a contract and a ticket without anyone copying data between tools. Everything is reached through one programming interface, and the same interface serves the web app, a command-line tool, an assistant connector using the Model Context Protocol, and native Mac and Windows apps.
+Ledgine, ledger + engine, is pronounced "legend". It is an operations platform for inventory, procurement, information technology asset management (ITAM), configuration management database (CMDB), service tickets and enterprise resource planning (ERP). Every record lives in one shared model, and every change is written to a ledger that is versioned, attributable and reversible. An engine on top of that ledger orchestrates the systems you already run, so a purchase can become stock, an asset, a contract and a ticket without anyone copying data between tools. Everything is reached through one programming interface (API), and the same interface serves the web app, a command-line tool (CLI), an assistant connector using the Model Context Protocol (MCP), and native Mac and Windows apps.
 
 **In early development.** The Docker Compose stack, the Terraform modules and this organisation's documentation are public. The application and client repositories are source available on request.
 
@@ -28,7 +28,7 @@ Each area has a page on the website that marks every feature as available, parti
 | [Asset management](https://ledgine.app/capabilities/asset-management) | Devices, licences, assignment, lifecycle, warranties, leases and audits | Implemented, with depreciation and kits on the roadmap |
 | [Configuration management](https://ledgine.app/capabilities/configuration-management) | Servers, networks, applications, racks, cables and the dependencies between them | Implemented for locations, racks, cables and relationships; network addresses are just beginning |
 | [Procurement and enterprise resource planning](https://ledgine.app/capabilities/procurement-and-enterprise-planning) | Requests, approvals, purchase orders, receiving, invoices, contracts and renewals | Purchasing chain built; budgets partial; wider enterprise resource planning planned |
-| [Service desk](https://ledgine.app/capabilities/service-desk) | Change records, and service requests tied to the assets and services they affect | Change records built; service requests have a foundation |
+| [Service desk](https://ledgine.app/capabilities/service-desk) | Information technology service management (ITSM): change records, and service requests tied to the assets and services they affect | Change records built; service requests have a foundation |
 | [Programming interface, command line and assistant connector](https://ledgine.app/capabilities/programming-interface) | One contract for the web app, scripts, the command-line tool and the assistant connector | Programming interface and web app implemented; the other clients are small today |
 
 ## What makes it different
@@ -49,7 +49,7 @@ Ledgine covers ground that several established open-source projects cover indivi
 
 | | Ledgine | Snipe-IT | NetBox | ERPNext |
 | --- | --- | --- | --- | --- |
-| Primary focus | Shared ledger and orchestration across inventory, assets, configuration management, procurement, tickets and enterprise resource planning | Asset management: assignment, checkout, licences, accessories, consumables, audits | Network source of truth: internet address management, data centre infrastructure management, racks, devices, cabling | Enterprise resource planning: accounting, stock, buying, selling, manufacturing, human resources, projects |
+| Primary focus | Shared ledger and orchestration across inventory, assets, configuration management, procurement, tickets and enterprise resource planning | Asset management: assignment, checkout, licences, accessories, consumables, audits | Network source of truth: internet protocol address management (IPAM), data centre infrastructure management (DCIM), racks, devices, cabling | Enterprise resource planning: accounting, stock, buying, selling, manufacturing, human resources, projects |
 | Change history | Event ledger written in the same transaction as every change | Activity log per record | Change log per object | Version and audit trail per document |
 | Integration model | Public programming interface, adapters with explicit field authority, an assistant connector and a command-line tool | Web programming interface | Web and GraphQL programming interfaces, webhooks | Web programming interface, hooks |
 | Licence | GNU Affero General Public License, version 3; commercial licence available | GNU Affero General Public License, version 3 | Apache License, version 2.0 | GNU General Public License, version 3 |
