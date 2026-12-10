@@ -1,20 +1,64 @@
 <div align="left">
 
-# Ledgine — everything you have, connected
+# Ledgine
 
-Ledgine (ledger + engine, pronounced “legend”) takes its name from the Latin *legenda*, “things to be read”. Individual records form a connected whole, linked, organized, accounted for, and ready when needed.
+**One ledger for what you hold. One engine for what you run.**
 
-Ledgine brings your devices, servers, networking, stock, purchases, and contracts into one shared record. Each asset has a place in the bigger picture: where it is, who it belongs to, what it connects to, and where it stands in its lifecycle. Departments maintain their own inventories, while authorized teams can follow relationships across the organization.
+Ledgine is an operations platform for inventory, procurement, asset management, configuration management, service tickets and enterprise resource planning. Every record lives in one shared model, and every change is written to a ledger that is versioned, attributable and reversible. An engine on top of that ledger orchestrates the systems you already run, so a purchase can become stock, an asset, a contract and a ticket without anyone copying data between tools. Everything is reached through one API, and the same API serves the web app, a command-line client, an MCP server for AI agents, and native Mac and Windows apps.
 
-Floor plans, rack layouts, and dependency views connect physical assets to the applications and services they support. Inventories, stores, and warehouses run on the same engine, accessible through a web app, native apps, an API, and an MCP server.
-
-**In early development.** The application and client repositories require access. The Docker Compose stack, Terraform modules, and organization documentation are public.
+**In early development.** Some application and client repositories require access. The Docker Compose stack, Terraform modules and organization documentation are public.
 
 </div>
 
+## The name
+
+Ledgine joins "ledger" and "engine", and is pronounced "legend" (LEJ-ənd). The ledger is the record: every asset, purchase, relationship and change, kept as history you can read and verify. The engine is what acts on it: workflows, approvals and integrations that move work between systems. The name also echoes the Latin *legenda*, "things to be read": records that stay legible and connected.
+
+## Modules
+
+| Module | What it covers | Status |
+| --- | --- | --- |
+| Inventory | Counted stock, consumables, stores, locations and loans | Implemented |
+| Assets (ITAM) | Devices, licences, assignment, lifecycle, warranties, leases and audits | Implemented, with audits and leases in progress |
+| CMDB | Servers, networks, applications, and the relationships and dependencies between them | Implemented, with placement and port tracing in progress |
+| Procurement | Requests, approvals, purchase orders, budgets and receiving | Specified, in progress |
+| ERP | Contracts, financial records and the commercial backbone behind purchasing | Specified, in progress |
+| Tickets and service | Requests and changes tied to the assets and services they affect | Planned |
+
+## What makes it different
+
+1. **A ledger of every change.** Each write commits the new state and an immutable event in the same transaction. History is versioned, attributable (who, when, why) and reversible, and it can rebuild current state.
+2. **One engine orchestrating other systems.** Integrations are adapters that use the public API, with stable identities and explicit authority over each field. Ledgine coordinates the systems you keep instead of demanding a rip-and-replace.
+3. **API-first, with every client on one contract.** The web app, CLI, MCP server and native Mac and Windows apps share one set of permissions and rules. No client has private server logic.
+4. **Open and self-hostable.** Run it with Docker Compose, or deploy to Azure or AWS with the Terraform modules.
+5. **Access you can inspect.** Permissions are enforced in the API, and anyone can ask who has access to a record and why.
+
+## Who it is for
+
+IT and infrastructure teams, asset and inventory managers, procurement and finance staff, and platform engineers who run several systems that disagree with each other. Also teams that want agents and scripts to work against the same records and permissions as people.
+
+## How Ledgine relates to other tools
+
+Ledgine covers ground that several established open-source projects cover individually. This is an orientation, not a ranking, and it compares scope and design rather than maturity: Ledgine is in early development. Check each project's own documentation for current detail.
+
+| | Ledgine | Snipe-IT | NetBox | ERPNext |
+| --- | --- | --- | --- | --- |
+| Primary focus | Shared ledger and orchestration across inventory, assets, CMDB, procurement, tickets and ERP | IT asset management: assignment, checkout, licences, accessories, consumables, audits | Network source of truth: IPAM, DCIM, racks, devices, cabling | ERP: accounting, stock, buying, selling, manufacturing, HR, projects |
+| Change history | Event ledger written in the same transaction as every change | Activity log per record | Change log per object | Version and audit trail per document |
+| Integration model | Public API, adapters with explicit field authority, MCP server, CLI | REST API | REST and GraphQL API, webhooks | REST API, hooks |
+| Licence | AGPL-3.0, commercial licence available | AGPL-3.0 | Apache-2.0 | GPL-3.0 |
+
+Where they overlap, they are usually complementary. A team that already runs one of them can keep it: Ledgine is built to read from other systems and reconcile against them while keeping their identities, and `ledgine-api` includes an importer for Snipe-IT exports. Product names belong to their owners, and Ledgine is not affiliated with or endorsed by them.
+
+## Get started
+
+- Run the whole stack on one machine with [selfhosted-docker-ledgine](https://github.com/ledgine/selfhosted-docker-ledgine).
+- Read the [platform architecture](../ARCHITECTURE.md) and the [repository wiki](../wiki/README.md).
+- Contribute: see [CONTRIBUTING](../CONTRIBUTING.md) and the [code of conduct](../CODE_OF_CONDUCT.md).
+
 ## Product scope
 
-Ledgine is being built as a complete infrastructure inventory and asset-management platform. The scope includes the operational workflows of an established asset system alongside detailed networking and server inventory. Features below are the product direction; early development does not mean every subsystem is available yet.
+Ledgine is being built as a complete operations platform, beginning with infrastructure inventory and asset management. The scope includes the operational workflows of an established asset system alongside detailed networking and server inventory. Features below are the product direction; early development does not mean every subsystem is available yet.
 
 - **Devices and asset management**: computers, phones, printers, accessories, components and licence seats, with assignment, checkout and checkin, audits, maintenance, files and labels
 - **Networking**: ONTs, wall jacks, patch panels, switches and Wi-Fi access points, including ceiling-mounted equipment. Named ports and their connections make a path traceable through the physical network
@@ -34,7 +78,7 @@ shared foundation, business modules, workspace boundaries, products, clients and
 deployment responsibilities across Ledgine. It distinguishes current foundations
 from planned capabilities and proposed terminology.
 
-Ledgine is an API-first operational platform built around a shared model of assets, stock, locations, people, and relationships. Web, native apps, integrations, and agents use the same contract, permissions, and business rules.
+Ledgine is an API-first operations platform built around a shared model of assets, stock, locations, people, and relationships. Web, native apps, integrations, and agents use the same contract, permissions, and business rules.
 
 The backend is modular: inventory, infrastructure, lending, stock, procurement, contracts, and stores build on the same foundation. These are connected parts of one platform, rather than separate inventories that need reconciling.
 

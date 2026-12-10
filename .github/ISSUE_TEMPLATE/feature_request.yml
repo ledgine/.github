@@ -1,0 +1,34 @@
+name: Feature request
+description: Suggest an improvement or a new capability
+labels: ["enhancement", "needs triage"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What are you trying to do, and what gets in the way today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What you would like
+      description: Describe the behavior you want. Alternatives you considered are welcome.
+    validations:
+      required: true
+  - type: dropdown
+    id: module
+    attributes:
+      label: Module
+      options:
+        - Inventory
+        - Assets
+        - CMDB
+        - Procurement
+        - Tickets and service
+        - ERP
+        - Platform, API or clients
+        - Deployment
+        - Not sure
+    validations:
+      required: true
