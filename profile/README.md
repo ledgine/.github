@@ -60,7 +60,7 @@ Where they overlap, they are usually complementary. A team that already runs one
 
 - Run the whole stack on one machine with [selfhosted-docker-ledgine](https://github.com/ledgine/selfhosted-docker-ledgine), or follow the [developer quickstart](https://ledgine.app/developers#quickstart).
 - Read the [platform architecture](https://github.com/ledgine/.github/blob/main/ARCHITECTURE.md) and the [repository wiki](https://github.com/ledgine/.github/blob/main/wiki/README.md).
-- Contribute: see [CONTRIBUTING](https://github.com/ledgine/.github/blob/main/CONTRIBUTING.md) and the [code of conduct](https://github.com/ledgine/.github/blob/main/CODE_OF_CONDUCT.md).
+- Contribute: see [contributing guide](https://github.com/ledgine/.github/blob/main/CONTRIBUTING.md) and the [code of conduct](https://github.com/ledgine/.github/blob/main/CODE_OF_CONDUCT.md).
 
 ## Repositories
 
@@ -68,20 +68,20 @@ Public repositories are linked. The others are private for now and are source av
 
 | Repository | Stack | Licence | What it is | Access |
 |---|---|---|---|---|
-| [selfhosted-docker-ledgine](https://github.com/ledgine/selfhosted-docker-ledgine) | Docker | MIT | Compose stack for one server | Public |
-| [terraform-azurerm-ledgine](https://github.com/ledgine/terraform-azurerm-ledgine) | Terraform | MIT | Azure infrastructure module | Public |
-| [terraform-aws-ledgine](https://github.com/ledgine/terraform-aws-ledgine) | Terraform | MIT | Amazon Web Services infrastructure module | Public |
+| [selfhosted-docker-ledgine](https://github.com/ledgine/selfhosted-docker-ledgine) | Docker | Massachusetts Institute of Technology | Compose stack for one server | Public |
+| [terraform-azurerm-ledgine](https://github.com/ledgine/terraform-azurerm-ledgine) | Terraform | Massachusetts Institute of Technology | Azure infrastructure module | Public |
+| [terraform-aws-ledgine](https://github.com/ledgine/terraform-aws-ledgine) | Terraform | Massachusetts Institute of Technology | Amazon Web Services infrastructure module | Public |
 | [ledgine-website](https://github.com/ledgine/ledgine-website) | Astro | GNU Affero General Public License, version 3 | The website at ledgine.app | Public |
 | `ledgine-api` | Python, FastAPI | GNU Affero General Public License, version 3 | The programming interface core and its OpenAPI contract | Source available on request |
 | `ledgine-app-web` | TypeScript, Next.js | GNU Affero General Public License, version 3 | Web app for staff and the stores | Source available on request |
 | `ledgine-cli` | Python | GNU Affero General Public License, version 3 | Operator commands over the programming interface | Source available on request |
 | `ledgine-mcp` | Python, FastMCP | GNU Affero General Public License, version 3 | Assistant connector using the Model Context Protocol | Source available on request |
-| `ledgine-app-swift` | Swift, SwiftUI | MIT | Ledgine for Mac (early) | Source available on request |
-| `ledgine-app-csharp` | C#, WinUI | MIT | Ledgine for Windows (early) | Source available on request |
+| `ledgine-app-swift` | Swift, SwiftUI | Massachusetts Institute of Technology | Ledgine for Mac (early) | Source available on request |
+| `ledgine-app-csharp` | C#, WinUI | Massachusetts Institute of Technology | Ledgine for Windows (early) | Source available on request |
 
 ## Open core
 
-The server (programming interface and web app), the assistant connector and the command-line tool use the GNU Affero General Public License, version 3. The native apps, Terraform modules and Docker Compose stack use the MIT licence. A separate commercial licence is available for organisations whose policies do not permit the Affero licence.
+The server (programming interface and web app), the assistant connector and the command-line tool use the GNU Affero General Public License, version 3. The native apps, Terraform modules and Docker Compose stack use the Massachusetts Institute of Technology licence. A separate commercial licence is available for organisations whose policies do not permit the Affero licence.
 
 ## Project documentation
 
