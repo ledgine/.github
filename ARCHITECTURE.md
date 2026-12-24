@@ -335,7 +335,8 @@ The [platform audit](https://github.com/ledgine/.github/issues/20) coordinates
 component work. The first shared record slice uses Department and Supplier as
 two real consumers; it does not replace their business operations with a generic
 mutation service. The following evidence describes source delivery, not deployment
-enablement or complete product acceptance.
+enablement or complete product acceptance. The component repositories are private for
+now, so the links in this table need access.
 
 | Slice | Owning evidence | Accepted scope and remaining boundary |
 | --- | --- | --- |
