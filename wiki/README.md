@@ -7,19 +7,19 @@ guidance live with each component.
 
 ## Repository guides
 
-| Component | Wiki |
+| Component | Repository |
 | --- | --- |
-| Programming interface | [ledgine-api](https://github.com/ledgine/ledgine-api/tree/main/wiki) |
-| Web app | [ledgine-app-web](https://github.com/ledgine/ledgine-app-web/tree/main/wiki) |
-| Assistant connector | [ledgine-mcp](https://github.com/ledgine/ledgine-mcp/tree/main/wiki) |
-| Command-line tool | [ledgine-cli](https://github.com/ledgine/ledgine-cli#readme) |
-| Swift client | [ledgine-app-swift](https://github.com/ledgine/ledgine-app-swift/tree/main/wiki) |
-| Windows client | [ledgine-app-csharp](https://github.com/ledgine/ledgine-app-csharp/tree/main/wiki) |
-| Amazon Web Services Terraform | [terraform-aws-ledgine](https://github.com/ledgine/terraform-aws-ledgine/tree/main/wiki) |
-| Azure Terraform | [terraform-azurerm-ledgine](https://github.com/ledgine/terraform-azurerm-ledgine/tree/main/wiki) |
-| Self-hosted Docker | [selfhosted-docker-ledgine](https://github.com/ledgine/selfhosted-docker-ledgine/tree/main/wiki) |
+| Programming interface | `ledgine-api` |
+| Web app | `ledgine-app-web` |
+| Assistant connector | `ledgine-mcp` |
+| Command-line tool | `ledgine-cli` |
+| Swift client | `ledgine-app-swift` |
+| Windows client | `ledgine-app-csharp` |
+| Amazon Web Services Terraform | `terraform-aws-ledgine` |
+| Azure Terraform | `terraform-azurerm-ledgine` |
+| Self-hosted Docker | `selfhosted-docker-ledgine` |
 
-Repository links follow the access rules of the corresponding project. A component's current source and acceptance checks establish implemented behavior; roadmap descriptions remain plans until delivered.
+The component repositories are private for now, so they are named without links and their guides need access. A component's current source and acceptance checks establish implemented behavior; roadmap descriptions remain plans until delivered.
 
 ## Product architecture
 

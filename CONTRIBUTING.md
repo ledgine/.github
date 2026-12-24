@@ -26,7 +26,7 @@ Business rules live in the programming interface. A client never gets private se
 
 ## Making a change
 
-1. Fork the repository, or create a branch if you have write access. Branch from the latest `main` and name the branch `<type>/<short-description>`, where type is `feature`, `fix`, `docs` or `chore`.
+1. Create a branch; the repositories are private for now, so this needs write access. Branch from the latest `main` and name the branch `<type>/<short-description>`, where type is `feature`, `fix`, `docs` or `chore`.
 2. Keep each pull request to one change. Unrelated cleanups go in their own pull request.
 3. Run the repository's checks locally before you push. They are the same checks continuous integration runs, and they are listed in the readme file.
 4. Add or update tests for behavior you change. Add or update documentation for anything a user can see.
@@ -43,7 +43,7 @@ A maintainer reviews every pull request. Expect questions, and expect a request 
 
 ## Licensing
 
-Repositories use different licences, and each states its own in its `LICENSE` file. By submitting a contribution you agree that it may be distributed under the licence of the repository you contribute to.
+The source is private for now; licensing is to be decided.
 
 ## Conduct
 
